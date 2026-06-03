@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background: #0a0a0f;
+    color: #e2e8f0;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+@layer components {
+  .panel-glass {
+    background: rgba(15, 15, 26, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden font-medium text-sm px-4 py-2 rounded-lg transition-all duration-200;
+    background: linear-gradient(135deg, #00d4ff22, #8b5cf622);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: #00d4ff;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #00d4ff33, #8b5cf633);
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-danger {
+    @apply relative overflow-hidden font-medium text-sm px-4 py-2 rounded-lg transition-all duration-200;
+    background: linear-gradient(135deg, #ff2d7822, #ff6b3522);
+    border: 1px solid rgba(255, 45, 120, 0.3);
+    color: #ff2d78;
+  }
+
+  .btn-danger:hover {
+    background: linear-gradient(135deg, #ff2d7833, #ff6b3533);
+    border-color: rgba(255, 45, 120, 0.5);
+    box-shadow: 0 0 20px rgba(255, 45, 120, 0.2);
+  }
+
+  .btn-export {
+    @apply relative overflow-hidden font-semibold text-sm px-5 py-2.5 rounded-lg transition-all duration-300;
+    background: linear-gradient(135deg, #00ff88, #00d4ff);
+    color: #0a0a0f;
+  }
+
+  .btn-export:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-export:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .select-field {
+    @apply text-sm rounded-lg px-3 py-1.5 outline-none transition-all duration-200;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .select-field:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .select-field:focus {
+    border-color: rgba(0, 212, 255, 0.4);
+    box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.1);
+  }
+
+  .select-field option {
+    background: #0f0f1a;
+    color: #cbd5e1;
+  }
+
+  .progress-track {
+    @apply relative w-full h-1.5 rounded-full overflow-hidden;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-200;
+    background: linear-gradient(90deg, #00d4ff, #00ff88);
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot.active {
+    background: #00ff88;
+    box-shadow: 0 0 6px rgba(0, 255, 136, 0.8);
+    animation: pulse 1.5s infinite;
+  }
+
+  .status-dot.idle {
+    background: #475569;
+  }
+
+  .status-dot.error {
+    background: #ff2d78;
+    box-shadow: 0 0 6px rgba(255, 45, 120, 0.8);
+  }
+
+  .timeline-bar {
+    @apply relative h-8 rounded overflow-hidden;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .timeline-fill {
+    @apply absolute left-0 top-0 h-full;
+    background: linear-gradient(90deg, rgba(0, 212, 255, 0.2), rgba(139, 92, 246, 0.2));
+    border-right: 2px solid #00d4ff;
+    transition: width 0.1s linear;
+  }
+
+  .timeline-marker {
+    @apply absolute top-0 h-full w-px;
+    background: rgba(0, 212, 255, 0.4);
+  }
+
+  .tag {
+    @apply text-xs px-2 py-0.5 rounded font-mono;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    color: #00d4ff;
+  }
+
+  .label-text {
+    @apply text-xs font-medium tracking-wider uppercase;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Monaco editor overrides */
+.monaco-editor .margin {
+  background: transparent !important;
+}
+
+.monaco-editor-background {
+  background: transparent !important;
+}
+
+/* Resize handle */
+.resize-handle {
+  width: 4px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.2s;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.resize-handle:hover,
+.resize-handle.dragging {
+  background: rgba(0, 212, 255, 0.4);
+}
+
+.resize-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Scan line effect on preview */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.preview-scanline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(transparent, rgba(0, 212, 255, 0.05), transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Animated gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #00d4ff, #8b5cf6, #00ff88);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Export button shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #00ff88, #00d4ff, #8b5cf6, #00d4ff, #00ff88);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* VU Meter bars */
+@keyframes vu-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
